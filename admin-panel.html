@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Panel - Rushikesh Jadhav</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .admin-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(6, 214, 160, 0.08), transparent 40%),
+                        var(--bg-primary);
+        }
+        .admin-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 480px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+        }
+        .admin-card-login {
+            max-width: 380px;
+            text-align: center;
+        }
+        .admin-field {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .admin-field label {
+            display: block;
+            margin-bottom: 0.45rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .admin-field input,
+        .admin-field textarea {
+            width: 100%;
+            padding: 0.65rem 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .admin-field input:focus,
+        .admin-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .admin-field textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .admin-field small {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+        .admin-error {
+            display: none;
+            color: var(--accent-bright);
+            font-size: 0.8rem;
+            margin: 0.4rem 0 0.85rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <main class="admin-page">
+        <!-- Password Login Gate -->
+        <div id="loginGate" class="admin-card admin-card-login">
+            <img src="profile.jpg" alt="Rushikesh Jadhav" class="admin-avatar-lg">
+            <h1 style="margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--text-primary); font-family: 'Orbitron', sans-serif;">🔒 Admin Login</h1>
+            <p style="margin: 0 0 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">Rushikesh Jadhav — Portfolio</p>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="admin-field">
+                    <label for="loginPassword">Password</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="loginPassword" placeholder="Enter admin password" required style="padding-right: 2.5rem;">
+                        <button id="toggleLoginPassword" type="button" aria-label="Show password" style="
+                            position: absolute;
+                            right: 8px;
+                            background: transparent;
+                            border: none;
+                            color: var(--text-secondary);
+                            cursor: pointer;
+                            font-size: 0.95rem;
+                        ">👁</button>
+                    </div>
+                </div>
+                <p id="loginError" class="admin-error">Incorrect password. Please try again.</p>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 0.75rem;">Unlock Admin Panel</button>
+                <a href="index.html" class="btn btn-secondary" style="width: 100%; justify-content: center;">← Back to Portfolio</a>
+            </form>
+        </div>
+
+        <!-- Admin Panel Interface (shown after unlocking) -->
+        <div id="adminPanel" class="admin-card" style="display: none;">
+            <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--border-color);
+            ">
+                <div style="display: flex; align-items: center; gap: 0.85rem;">
+                    <img src="profile.jpg" alt="Rushikesh Jadhav" class="admin-avatar">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.2rem; color: var(--text-primary); font-family: 'Orbitron', sans-serif;">Admin Panel</h3>
+                        <span style="font-size: 0.78rem; color: var(--text-secondary);">Rushikesh Jadhav</span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button id="lockAdmin" type="button" style="
+                        background: transparent;
+                        color: var(--warning);
+                        border: 1px solid var(--border-color);
+                        border-radius: 6px;
+                        padding: 0.4rem 0.65rem;
+                        font-size: 0.78rem;
+                        cursor: pointer;
+                    ">🔒 Lock</button>
+                    <a href="index.html" aria-label="Back to portfolio" style="
+                        color: var(--text-secondary);
+                        text-decoration: none;
+                        font-size: 0.8rem;
+                        border: 1px solid var(--border-color);
+                        border-radius: 6px;
+                        padding: 0.4rem 0.65rem;
+                    ">← Back</a>
+                </div>
+            </div>
+
+            <div class="admin-field">
+                <label for="heroTitle">Hero Title</label>
+                <input type="text" id="heroTitle" style="font-family: 'Orbitron', sans-serif;" value="Hi, I'm Rushikesh Jadhav">
+                <small>e.g. "Hi, I'm Rushikesh Jadhav"</small>
+            </div>
+
+            <div class="admin-field">
+                <label for="heroSubtitle">Hero Subtitle</label>
+                <input type="text" id="heroSubtitle" value="Computer Science Student | AI Enthusiast | Developer">
+            </div>
+
+            <div class="admin-field">
+                <label for="heroDescription">Hero Description</label>
+                <textarea id="heroDescription">Exploring the Future of Artificial Intelligence, One Project at a Time.</textarea>
+            </div>
+
+            <div class="admin-field">
+                <label for="githubUrl">GitHub URL</label>
+                <input type="url" id="githubUrl" value="https://github.com/MrRDJ3110">
+                <small>Full URL with https://</small>
+            </div>
+
+            <div class="admin-field">
+                <label for="contactPhone">Contact Phone</label>
+                <input type="text" id="contactPhone" value="+91 8087913633">
+            </div>
+
+            <div class="admin-field">
+                <label for="contactEmail">Contact Email</label>
+                <input type="email" id="contactEmail" value="rushijadhav9730@gmail.com">
+            </div>
+
+            <div class="admin-field">
+                <label for="contactLocation">Contact Location</label>
+                <input type="text" id="contactLocation" value="Maharashtra, India">
+            </div>
+
+            <div class="admin-field" style="padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+                <label for="newPassword">Change Admin Password (optional)</label>
+                <input type="password" id="newPassword" autocomplete="new-password" placeholder="Leave blank to keep current password">
+                <small>Minimum 4 characters. Stored as a SHA-256 hash in this browser.</small>
+                <p id="passwordError" class="admin-error">Password must be at least 4 characters.</p>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <button id="saveConfig" type="button" style="
+                    flex: 1;
+                    background: var(--accent-primary);
+                    color: white;
+                    border: none;
+                    padding: 0.65rem 1rem;
+                    border-radius: 6px;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    font-family: 'Orbitron', sans-serif;
+                    cursor: pointer;
+                ">💾 Save Changes</button>
+                <button id="resetConfig" type="button" style="
+                    flex: 1;
+                    background: transparent;
+                    color: var(--text-secondary);
+                    border: 1px solid var(--border-color);
+                    padding: 0.65rem 1rem;
+                    border-radius: 6px;
+                    font-size: 0.85rem;
+                    font-family: 'Orbitron', sans-serif;
+                    cursor: pointer;
+                ">🔄 Reset</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Feedback -->
+    <div id="successFeedback" style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--success);
+        color: var(--bg-primary);
+        padding: 0.75rem 1.25rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        z-index: 9999;
+        font-family: 'Inter', sans-serif;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    ">✅ Settings saved successfully!</div>
+
+    <script src="admin-auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            const loginGate = document.getElementById('loginGate');
+            const loginForm = document.getElementById('loginForm');
+            const loginPassword = document.getElementById('loginPassword');
+            const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+            const loginError = document.getElementById('loginError');
+
+            const adminPanel = document.getElementById('adminPanel');
+            const lockAdmin = document.getElementById('lockAdmin');
+            const saveConfig = document.getElementById('saveConfig');
+            const resetConfig = document.getElementById('resetConfig');
+            const newPasswordInput = document.getElementById('newPassword');
+            const passwordError = document.getElementById('passwordError');
+            const successFeedback = document.getElementById('successFeedback');
+
+            const defaultConfig = {
+                heroTitle: "Hi, I'm Rushikesh Jadhav",
+                heroSubtitle: "Computer Science Student | AI Enthusiast | Developer",
+                heroDescription: "Exploring the Future of Artificial Intelligence, One Project at a Time.",
+                githubUrl: "https://github.com/MrRDJ3110",
+                linkedinUrl: "#",
+                contactPhone: "+91 8087913633",
+                contactEmail: "rushijadhav9730@gmail.com",
+                contactLocation: "Maharashtra, India"
+            };
+
+            function showFeedback(message) {
+                successFeedback.textContent = message;
+                successFeedback.style.opacity = '1';
+                setTimeout(() => {
+                    successFeedback.style.opacity = '0';
+                }, 3000);
+            }
+
+            function loadForm() {
+                let saved = {};
+                try {
+                    saved = JSON.parse(localStorage.getItem('portfolioAdminConfig')) || {};
+                } catch (err) {
+                    saved = {};
+                }
+                const config = Object.assign({}, defaultConfig, saved);
+                document.getElementById('heroTitle').value = config.heroTitle;
+                document.getElementById('heroSubtitle').value = config.heroSubtitle;
+                document.getElementById('heroDescription').value = config.heroDescription;
+                document.getElementById('githubUrl').value = config.githubUrl;
+                document.getElementById('contactPhone').value = config.contactPhone;
+                document.getElementById('contactEmail').value = config.contactEmail;
+                document.getElementById('contactLocation').value = config.contactLocation;
+            }
+
+            function showPanel() {
+                loginGate.style.display = 'none';
+                adminPanel.style.display = 'block';
+                loadForm();
+            }
+
+            function showLogin() {
+                adminPanel.style.display = 'none';
+                loginGate.style.display = 'block';
+                loginPassword.value = '';
+                loginError.style.display = 'none';
+                loginPassword.focus();
+            }
+
+            if (window.AdminAuth && window.AdminAuth.isUnlocked()) {
+                showPanel();
+            } else {
+                showLogin();
+            }
+
+            toggleLoginPassword.addEventListener('click', function() {
+                const isPassword = loginPassword.type === 'password';
+                loginPassword.type = isPassword ? 'text' : 'password';
+                toggleLoginPassword.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            });
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (window.AdminAuth && window.AdminAuth.verify(loginPassword.value)) {
+                    window.AdminAuth.setUnlocked(true);
+                    showPanel();
+                } else {
+                    loginError.style.display = 'block';
+                    loginPassword.value = '';
+                    loginPassword.focus();
+                }
+            });
+
+            lockAdmin.addEventListener('click', function() {
+                if (window.AdminAuth) {
+                    window.AdminAuth.setUnlocked(false);
+                }
+                showLogin();
+                showFeedback('🔒 Admin panel locked');
+            });
+
+            saveConfig.addEventListener('click', function() {
+                const newPassword = newPasswordInput.value;
+                if (newPassword.length > 0 && newPassword.length < 4) {
+                    passwordError.style.display = 'block';
+                    newPasswordInput.focus();
+                    return;
+                }
+                passwordError.style.display = 'none';
+
+                const config = {
+                    heroTitle: document.getElementById('heroTitle').value.trim() || defaultConfig.heroTitle,
+                    heroSubtitle: document.getElementById('heroSubtitle').value.trim() || defaultConfig.heroSubtitle,
+                    heroDescription: document.getElementById('heroDescription').value.trim() || defaultConfig.heroDescription,
+                    githubUrl: document.getElementById('githubUrl').value.trim() || defaultConfig.githubUrl,
+                    linkedinUrl: defaultConfig.linkedinUrl,
+                    contactPhone: document.getElementById('contactPhone').value.trim() || defaultConfig.contactPhone,
+                    contactEmail: document.getElementById('contactEmail').value.trim() || defaultConfig.contactEmail,
+                    contactLocation: document.getElementById('contactLocation').value.trim() || defaultConfig.contactLocation
+                };
+
+                try {
+                    localStorage.setItem('portfolioAdminConfig', JSON.stringify(config));
+                } catch (err) {
+                    // Ignore storage errors
+                }
+
+                let message = '✅ Settings saved successfully!';
+                if (newPassword.length >= 4 && window.AdminAuth && window.AdminAuth.setPassword(newPassword)) {
+                    newPasswordInput.value = '';
+                    message = '✅ Settings & password saved!';
+                }
+                showFeedback(message);
+            });
+
+            resetConfig.addEventListener('click', function() {
+                if (confirm('Reset all settings to defaults? (Your admin password will not be reset.)')) {
+                    try {
+                        localStorage.setItem('portfolioAdminConfig', JSON.stringify(defaultConfig));
+                    } catch (err) {
+                        // Ignore storage errors
+                    }
+                    loadForm();
+                    showFeedback('✅ Settings reset to defaults!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
