@@ -8,8 +8,8 @@ document.addEventListener('DOMContentLoaded', function() {
         lucide.createIcons();
     }
 
-    // Track GitHub links so repeated updates via Quick Admin still work
-    document.querySelectorAll('a[href*="github.com/MrRDJ3110"]').forEach(link => {
+    // Track GitHub profile links (not specific project repo links) so Quick Admin updates work safely
+    document.querySelectorAll('a[href="https://github.com/MrRDJ3110"], a[href="https://github.com/MrRDJ3110/"]').forEach(link => {
         link.dataset.githubLink = 'true';
     });
 
